@@ -4,289 +4,746 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi vida ❤️</title>
+<title>Para mi vida ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root {
+  --cream: #faf7f0;
+  --paper: #fffdf8;
+  --lilac: #e9e0f2;
+  --purple: #a895bd;
+  --deep: #746182;
+  --pink: #d9a9b5;
+  --red: #a62e43;
+  --ink: #51464f;
+}
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background: #faf7f2;
-  color: #51463f;
+  background: var(--cream);
+  color: var(--ink);
   font-family: 'DM Sans', sans-serif;
-  text-align: center;
+  overflow-x: hidden;
 }
 
-section {
-  padding: 85px 20px;
-}
-
-.hero {
+.screen {
+  display: none;
   min-height: 100vh;
+  padding: 65px 22px 85px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: appear .8s ease;
+}
+
+.screen.active {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(145deg, #faf7f2, #f3e8e1);
 }
 
-.small {
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 11px;
-  color: #ad8880;
-}
-
-h1, h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-}
-
-h1 {
-  font-size: clamp(48px, 9vw, 85px);
-  margin: 25px 0;
-}
-
-h2 {
-  font-size: 38px;
-  margin-bottom: 20px;
-}
-
-p {
-  line-height: 1.9;
-  max-width: 600px;
-  margin: 15px auto;
-  color: #766a62;
-}
-
-.heart {
-  color: #c58d91;
-  font-size: 32px;
-  animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.2); }
-}
-
-button {
-  background: #b98e89;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 15px 30px;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 25px;
-  transition: .3s;
-}
-
-button:hover {
-  background: #98716e;
-  transform: translateY(-3px);
-}
-
-.card {
-  max-width: 650px;
-  margin: 35px auto;
-  padding: 35px;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 8px 35px #6b514010;
-}
-
-#carta {
-  display: none;
-  animation: aparecer 1s ease;
-}
-
-@keyframes aparecer {
+@keyframes appear {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 85px);
+}
+
+h2 {
+  font-size: clamp(34px, 6vw, 49px);
+}
+
+p {
+  line-height: 1.9;
+  color: #786e78;
+  max-width: 650px;
+  margin: 14px auto;
+  font-size: 15px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.heart {
+  color: #c58da6;
+  font-size: 30px;
+  margin: 18px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.18); }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.main-button {
+  border: 1px solid #c9b5d7;
+  background: rgba(255,255,255,.55);
+  color: var(--deep);
+  border-radius: 40px;
+  padding: 15px 32px;
+  margin-top: 28px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px #88739b12;
+}
+
+.main-button:hover {
+  background: var(--deep);
+  color: white;
+  transform: translateY(-4px);
+}
+
+.nav {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  z-index: 20;
+}
+
+.nav button {
+  border: 1px solid #d9cde3;
+  color: var(--deep);
+  background: #ffffffb8;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 21px;
+}
+
+.nav button:hover {
+  background: var(--deep);
+  color: white;
+  transform: scale(1.1);
+}
+
+.nav span {
+  color: #a697a8;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.sparkle {
+  position: absolute;
+  color: #b8a1d0;
+  animation: twinkle 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* PORTADA */
+
+#inicio {
+  background:
+    radial-gradient(circle at 20% 20%, #eee3f5 0, transparent 35%),
+    radial-gradient(circle at 80% 80%, #f3e2e8 0, transparent 35%),
+    var(--cream);
+}
+
+/* ROSAS */
+
+#rosas {
+  background: linear-gradient(145deg,#fffaf5,#f5e9ed,#eee5f5);
+}
+
+.rose-stage {
+  width: min(100%, 550px);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px auto;
+}
+
+.rose {
+  font-size: clamp(55px, 10vw, 85px);
+  opacity: 0;
+  transform: scale(.2) translateY(45px);
+  filter: drop-shadow(0 5px 9px #a62e4330);
+}
+
+#rosas.active .rose {
+  animation: bloom 1.3s forwards;
+}
+
+#rosas.active .rose:nth-child(2) { animation-delay: .35s; }
+#rosas.active .rose:nth-child(3) { animation-delay: .7s; }
+#rosas.active .rose:nth-child(4) { animation-delay: 1.05s; }
+#rosas.active .rose:nth-child(5) { animation-delay: 1.4s; }
+
+@keyframes bloom {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.rose-message {
+  background: #ffffff9c;
+  border: 1px solid #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  max-width: 520px;
+}
+
+/* CARTA */
+
+#carta {
+  background:
+    radial-gradient(ellipse at top, #f1e6f4, transparent 55%),
+    var(--cream);
+}
+
+.letter {
+  width: min(100%, 720px);
+  padding: clamp(25px, 6vw, 55px);
+  background:
+    linear-gradient(120deg,#fffdf7,#faf3e9);
+  border: 1px solid #e4d8c7;
+  box-shadow: 0 15px 45px #6b53601c;
+  border-radius: 5px;
+  text-align: left;
+  position: relative;
+}
+
+.letter:before {
+  content: "♡";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-family: serif;
+  font-size: 28px;
+  color: #cba5ae;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #8c708c;
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  max-width: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  line-height: 2;
+  color: #665b56;
+  margin: 18px 0;
+}
+
+.signature {
+  text-align: center;
+  color: #a36d84 !important;
+  font-size: 25px !important;
+  margin-top: 28px !important;
+}
+
+/* FOTOS */
+
+#fotos {
+  background: linear-gradient(160deg,#f8f2f7,#f8f3eb);
+}
+
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 650px;
-  margin: 35px auto;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  width: min(100%,650px);
+  margin: 32px auto;
 }
 
-.gallery img {
+.photo {
+  background: white;
+  padding: 10px 10px 24px;
+  box-shadow: 0 7px 22px #4d3e4815;
+  transform: rotate(-2deg);
+  transition: .4s;
+  border-radius: 3px;
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo:hover {
+  transform: rotate(0) scale(1.04);
+}
+
+.photo img {
+  display: block;
   width: 100%;
-  height: 260px;
+  height: 210px;
   object-fit: cover;
-  border-radius: 12px;
-  background: #eee3dc;
+  background: #e9e0e9;
 }
 
-.music {
-  background: #f2e8e2;
+.photo span {
+  display: block;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  color: #927f8c;
+  padding-top: 12px;
+  font-size: 14px;
 }
 
-audio {
+/* MUSICA */
+
+#musica {
+  background:
+    radial-gradient(circle at 50% 35%,#eee2f5,transparent 60%),
+    var(--cream);
+}
+
+.music-card {
+  width: min(100%,500px);
+  background: #fffdf9;
+  border: 1px solid #e8dce7;
+  border-radius: 22px;
+  padding: 25px;
+  margin: 30px auto;
+  box-shadow: 0 12px 35px #69516b15;
+}
+
+.disc {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  margin: 15px auto 25px;
+  background: repeating-radial-gradient(circle,#302c31 0 3px,#4a4248 4px 5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: spin 7s linear infinite;
+  animation-play-state: paused;
+}
+
+.disc:after {
+  content: "♡";
+  background: #d9b5c4;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.music-card iframe {
   width: 100%;
-  max-width: 350px;
-  margin-top: 25px;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
 }
 
-.final {
-  background: #f3e8e1;
+/* FRASE */
+
+#coincidir {
+  background: linear-gradient(145deg,#f1e7f4,#faf5ee,#f4e6eb);
+}
+
+/* SORPRESA */
+
+#sorpresa {
+  background:
+    radial-gradient(circle at 50% 40%,#eee0f3,transparent 55%),
+    #f9f5ed;
+}
+
+.moon {
+  font-size: 80px;
+  margin: 25px;
+  filter: drop-shadow(0 0 20px #c2a8d6);
+}
+
+.turtle {
+  font-size: 45px;
+  margin: 15px;
+}
+
+.final-phrase {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  color: #836b91;
+  font-size: clamp(26px,5vw,40px);
+  line-height: 1.6;
+  max-width: 650px;
 }
 
 footer {
-  padding: 30px;
-  font-size: 12px;
-  color: #ad8880;
+  color: #a58eaa;
+  font-size: 11px;
+  margin-top: 35px;
 }
 
-@media(max-width: 500px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-  .gallery img {
-    height: 300px;
-  }
-  section {
-    padding: 65px 20px;
-  }
+@media(max-width:500px) {
+  .gallery { gap: 12px; }
+  .photo img { height: 160px; }
+  .letter { padding: 28px 21px; }
+  .letter p { font-size: 15px; }
+  .screen { padding-top: 50px; }
 }
 </style>
 </head>
 
 <body>
 
-<section class="hero">
-  <div class="small">Una pequeña historia de amor</div>
+<!-- 01 PORTADA -->
+
+<section id="inicio" class="screen active">
+  <span class="sparkle" style="top:18%;left:17%">✧</span>
+  <span class="sparkle" style="top:30%;right:18%;animation-delay:1s">✦</span>
+  <span class="sparkle" style="bottom:23%;left:25%;animation-delay:2s">✧</span>
+  <span class="sparkle" style="bottom:32%;right:20%;animation-delay:.5s">✦</span>
+
+  <div class="eyebrow">Una pequeña historia de amor</div>
   <div class="heart">♡</div>
   <h1>Para mi vida</h1>
+
   <p>
-    Hay personas que llegan a nuestra vida
-    y hacen que todo sea un poquito más bonito.
-    Tú eres una de ellas.
+    Preparé algo con mucho cariño.<br>
+    No es un regalo cualquiera, es un pedacito de mí para ti.
   </p>
-  <button onclick="abrirCarta()">
+
+  <button class="main-button" onclick="goTo('rosas')">
     Tengo algo para ti ♡
   </button>
 </section>
 
-<section>
-  <div class="small">Unas palabras para ti</div>
-  <h2>Mi querida vida</h2>
+<!-- 02 ROSAS -->
 
-  <div class="card">
-    <div id="carta">
-      <p>
-        No sé si existen las palabras suficientes
-        para expresar lo mucho que significas para mí.
-      </p>
+<section id="rosas" class="screen">
+  <div class="eyebrow">Porque conozco tus pequeños gustos</div>
+  <h2>Porque sé que te gusta el rojo...</h2>
 
-      <p>
-        Gracias por cada sonrisa, cada abrazo,
-        cada conversación y esos pequeños momentos
-        que se convierten en recuerdos inolvidables.
-      </p>
+  <div class="rose-stage">
+    <span class="rose">🌹</span>
+    <span class="rose">🌹</span>
+    <span class="rose">🌹</span>
+    <span class="rose">🌹</span>
+    <span class="rose">🌹</span>
+  </div>
 
-      <p>
-        No necesito que todos los días sean perfectos.
-        Me basta con seguir compartiendo momentos contigo,
-        aprendiendo, creciendo y construyendo nuestra historia.
-      </p>
+  <div class="rose-message">
+    <p>
+      Perdón por no poder darte flores en este día,
+      por la distancia que nos separa y por no poder
+      estar ahí para entregártelas personalmente.
+    </p>
+    <p>
+      Pero quiero que sepas que, incluso desde lejos,
+      pienso en ti. Si pudiera, llenaría tus brazos
+      de rosas y te daría uno de esos abrazos que tanto extraño.
+    </p>
+  </div>
 
-      <p>
-        Si pudiera elegir nuevamente,
-        me encantaría volver a encontrarte.
-      </p>
-
-      <h2 style="color:#b98e89;">Te quiero, mi vida. ♡</h2>
-    </div>
-
-    <div id="cerrada">
-      <p>Esta pequeña carta guarda algo que quiero decirte...</p>
-      <div class="heart">♡</div>
-    </div>
+  <div class="nav">
+    <button onclick="goTo('inicio')">←</button>
+    <span>02 / 07</span>
+    <button onclick="goTo('carta')">→</button>
   </div>
 </section>
 
-<section>
-  <div class="small">Nuestros recuerdos</div>
-  <h2>Pequeños momentos, grandes recuerdos</h2>
+<!-- 03 CARTA -->
+
+<section id="carta" class="screen">
+  <div class="eyebrow">Algo que quiero que sepas</div>
+
+  <article class="letter">
+    <h2>Mi querida vida ♡</h2>
+
+    <p>Mi amor,</p>
+
+    <p>
+      Quiero que sepas que, aunque a veces no encuentre
+      las palabras exactas para expresar todo lo que siento,
+      hay algo que tengo muy claro: eres una persona
+      demasiado especial en mi vida.
+    </p>
+
+    <p>
+      Agradezco haberte encontrado, cada sonrisa que me regalas,
+      cada conversación, cada abrazo y todos esos pequeños
+      momentos que quizás parecen sencillos, pero que para mí
+      significan muchísimo.
+    </p>
+
+    <p>
+      Extraño esos abrazos en los que parecía que el mundo
+      podía detenerse por un ratito. Extraño tenerte cerquita,
+      sentirte descansar sobre mi pecho y abrazarte por detrás
+      mientras compartíamos risas.
+    </p>
+
+    <p>
+      También recuerdo nuestras llamadas por las noches,
+      esas conversaciones en las que el tiempo parecía pasar
+      demasiado rápido y en las que, aunque estuviéramos lejos,
+      encontraba una manera de sentirte cerca.
+    </p>
+
+    <p>
+      Sé que no siempre todo es perfecto. Tenemos días buenos,
+      días difíciles y momentos en los que quizás no sabemos
+      cómo expresar lo que sentimos. Pero quiero seguir
+      aprendiendo contigo, escuchándote y cuidando esos
+      pequeños detalles que hacen tan nuestra esta historia.
+    </p>
+
+    <p>
+      Recuerdo aquellos sueños que alguna vez imaginamos:
+      una casita, un hogar lleno de tranquilidad, compartir
+      nuestros días y construir una familia. No sé qué nos
+      depara exactamente el futuro, pero guardo esos sueños
+      con muchísimo cariño.
+    </p>
+
+    <p>
+      Ojalá pudiera estar ahí ahora mismo, mirarte a los ojos,
+      darte tus flores y decirte todo esto mientras te abrazo.
+      Pero como hoy la distancia no me lo permite, quise
+      encontrar una manera diferente de hacerte llegar
+      un poquito de mi corazón.
+    </p>
+
+    <p>
+      Gracias por ser parte de mi vida, por los momentos
+      que hemos compartido y por todas esas memorias
+      que llevo conmigo.
+    </p>
+
+    <p>
+      Si pudiera volver a guardar cada uno de esos momentos,
+      lo haría una y otra vez. Porque hay personas que
+      hacen especial hasta el día más sencillo, y tú
+      eres una de ellas.
+    </p>
+
+    <p>
+      Espero que nunca olvides lo importante que eres
+      para mí y cuánto cariño hay detrás de cada detalle.
+    </p>
+
+    <p class="signature">
+      Te quiero, mi vida. ♡
+    </p>
+  </article>
+
+  <div class="nav">
+    <button onclick="goTo('rosas')">←</button>
+    <span>03 / 07</span>
+    <button onclick="goTo('fotos')">→</button>
+  </div>
+</section>
+
+<!-- 04 FOTOGRAFIAS -->
+
+<section id="fotos" class="screen">
+  <div class="eyebrow">Nuestra pequeña colección</div>
+  <h2>Un pedacito de nosotros</h2>
+
   <p>
-    Cada fotografía cuenta una historia
-    que siempre llevaré en mi corazón.
+    Porque detrás de cada fotografía hay una historia,
+    una sonrisa y un recuerdo que quiero conservar.
   </p>
 
   <div class="gallery">
-    <img src="foto1.jpg" alt="Nuestro recuerdo 1">
-    <img src="foto2.jpg" alt="Nuestro recuerdo 2">
-    <img src="foto3.jpg" alt="Nuestro recuerdo 3">
-    <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+    <div class="photo">
+      <img src="foto1.jpg" alt="Nuestro primer recuerdo">
+      <span>Un momento contigo ♡</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto2.jpg" alt="Nuestro segundo recuerdo">
+      <span>De esos días bonitos</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto3.jpg" alt="Nuestro tercer recuerdo">
+      <span>Una sonrisa que guardo</span>
+    </div>
+
+    <div class="photo">
+      <img src="foto4.jpg" alt="Nuestro cuarto recuerdo">
+      <span>Siempre en mi memoria ♡</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button onclick="goTo('carta')">←</button>
+    <span>04 / 07</span>
+    <button onclick="goTo('musica')">→</button>
   </div>
 </section>
 
-<section class="music">
-  <div class="small">Nuestra melodía</div>
-  <h2>Una canción para nosotros</h2>
+<!-- 05 MUSICA -->
+
+<section id="musica" class="screen">
+  <div class="eyebrow">Una canción para nosotros</div>
+  <h2>Amor completo</h2>
+
   <p>
-    Porque hay canciones que, al escucharlas,
-    nos hacen pensar inmediatamente en alguien.
+    Hay canciones que tienen una manera especial
+    de hacernos pensar en alguien.
+    Esta es la que quiero compartir contigo.
   </p>
 
-  <audio controls>
-    <source src="cancion.mp3" type="audio/mpeg">
-    Tu navegador no admite audio.
-  </audio>
+  <div class="music-card">
+    <div class="disc" id="disc"></div>
 
-  <p style="font-size:12px;">
-    Reproduce nuestra canción ♡
-  </p>
+    <h3 style="font-family:'Playfair Display';font-size:25px">
+      Amor Completo
+    </h3>
+
+    <p>Mon Laferte</p>
+
+    <iframe
+      src="https://open.spotify.com/embed/track/0ERHrx9PaZHUlEBJ2hctRP?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p style="font-size:12px">
+      Para escuchar mientras recorres nuestros recuerdos ♡
+    </p>
+  </div>
+
+  <div class="nav">
+    <button onclick="goTo('fotos')">←</button>
+    <span>05 / 07</span>
+    <button onclick="goTo('coincidir')">→</button>
+  </div>
 </section>
 
-<section class="final">
+<!-- 06 COINCIDIR -->
+
+<section id="coincidir" class="screen">
   <div class="heart">♡</div>
-  <h2>Y si me preguntan...</h2>
 
-  <p>
-    ¿Qué es lo que más agradezco de la vida?
-  </p>
+  <div class="eyebrow">Y si me preguntan...</div>
 
-  <h2 style="color:#b98e89;">
-    Coincidir contigo.
-  </h2>
+  <h2 style="margin:25px 0">¿Qué es lo que más agradezco de la vida?</h2>
+
+  <h1 style="color:#a58ab7;font-size:clamp(43px,8vw,75px)">
+    Coincidir<br>contigo.
+  </h1>
 
   <p>
     Con cariño, para mi persona favorita.
   </p>
 
-  <button onclick="sorpresa()">
-    Una última sorpresa ♡
-  </button>
-
-  <p id="mensajeFinal" style="display:none;">
-    Te quiero de aquí a la luna,
-    a pasitos de tortuga. 🌙❤️
-  </p>
+  <div class="nav">
+    <button onclick="goTo('musica')">←</button>
+    <span>06 / 07</span>
+    <button onclick="goTo('sorpresa')">→</button>
+  </div>
 </section>
 
-<footer>
-  Hecho con mucho amor ♡
-</footer>
+<!-- 07 SORPRESA FINAL -->
+
+<section id="sorpresa" class="screen">
+  <div class="eyebrow">Una última cosita...</div>
+
+  <div class="moon">🌙</div>
+
+  <div class="turtle">🐢</div>
+
+  <h2 style="color:#9478a7;margin-bottom:20px">
+    Y recuerda...
+  </h2>
+
+  <div class="final-phrase">
+    Te quiero de aquí a la luna,
+    a pasitos de tortuga.
+  </div>
+
+  <div class="heart">♡</div>
+
+  <p>
+    Sin importar la distancia,<br>
+    siempre hay un pedacito de mi corazón contigo.
+  </p>
+
+  <footer>
+    Hecho con todo mi cariño, para ti. ♡
+  </footer>
+
+  <div class="nav">
+    <button onclick="goTo('coincidir')">←</button>
+    <span>07 / 07</span>
+    <button onclick="goTo('inicio')">↻</button>
+  </div>
+</section>
 
 <script>
-function abrirCarta() {
-  document.getElementById('carta').style.display = 'block';
-  document.getElementById('cerrada').style.display = 'none';
+const sections = [
+  'inicio',
+  'rosas',
+  'carta',
+  'fotos',
+  'musica',
+  'coincidir',
+  'sorpresa'
+];
+
+function goTo(id) {
+  sections.forEach(section => {
+    document.getElementById(section).classList.remove('active');
+  });
+
+  const next = document.getElementById(id);
+  next.classList.add('active');
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-function sorpresa() {
-  document.getElementById('mensajeFinal').style.display = 'block';
-}
+// Detectar reproducción de la música
+window.addEventListener('message', function(event) {
+  if (event.origin === 'https://open.spotify.com') {
+    const disc = document.getElementById('disc');
+    if (event.data && event.data.type === 'playback_update') {
+      disc.style.animationPlayState =
+        event.data.payload && event.data.payload.isPaused
+        ? 'paused' : 'running';
+    }
+  }
+});
 </script>
 
 </body>
