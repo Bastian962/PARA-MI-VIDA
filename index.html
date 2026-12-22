@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi vida ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #faf7f2;
+  color: #51463f;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+
+section {
+  padding: 85px 20px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #faf7f2, #f3e8e1);
+}
+
+.small {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #ad8880;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 85px);
+  margin: 25px 0;
+}
+
+h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.9;
+  max-width: 600px;
+  margin: 15px auto;
+  color: #766a62;
+}
+
+.heart {
+  color: #c58d91;
+  font-size: 32px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+button {
+  background: #b98e89;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #98716e;
+  transform: translateY(-3px);
+}
+
+.card {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 35px #6b514010;
+}
+
+#carta {
+  display: none;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #eee3dc;
+}
+
+.music {
+  background: #f2e8e2;
+}
+
+audio {
+  width: 100%;
+  max-width: 350px;
+  margin-top: 25px;
+}
+
+.final {
+  background: #f3e8e1;
+}
+
+footer {
+  padding: 30px;
+  font-size: 12px;
+  color: #ad8880;
+}
+
+@media(max-width: 500px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery img {
+    height: 300px;
+  }
+  section {
+    padding: 65px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="small">Una pequeña historia de amor</div>
+  <div class="heart">♡</div>
+  <h1>Para mi vida</h1>
+  <p>
+    Hay personas que llegan a nuestra vida
+    y hacen que todo sea un poquito más bonito.
+    Tú eres una de ellas.
+  </p>
+  <button onclick="abrirCarta()">
+    Tengo algo para ti ♡
+  </button>
+</section>
+
+<section>
+  <div class="small">Unas palabras para ti</div>
+  <h2>Mi querida vida</h2>
+
+  <div class="card">
+    <div id="carta">
+      <p>
+        No sé si existen las palabras suficientes
+        para expresar lo mucho que significas para mí.
+      </p>
+
+      <p>
+        Gracias por cada sonrisa, cada abrazo,
+        cada conversación y esos pequeños momentos
+        que se convierten en recuerdos inolvidables.
+      </p>
+
+      <p>
+        No necesito que todos los días sean perfectos.
+        Me basta con seguir compartiendo momentos contigo,
+        aprendiendo, creciendo y construyendo nuestra historia.
+      </p>
+
+      <p>
+        Si pudiera elegir nuevamente,
+        me encantaría volver a encontrarte.
+      </p>
+
+      <h2 style="color:#b98e89;">Te quiero, mi vida. ♡</h2>
+    </div>
+
+    <div id="cerrada">
+      <p>Esta pequeña carta guarda algo que quiero decirte...</p>
+      <div class="heart">♡</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="small">Nuestros recuerdos</div>
+  <h2>Pequeños momentos, grandes recuerdos</h2>
+  <p>
+    Cada fotografía cuenta una historia
+    que siempre llevaré en mi corazón.
+  </p>
+
+  <div class="gallery">
+    <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+    <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+    <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+    <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+  </div>
+</section>
+
+<section class="music">
+  <div class="small">Nuestra melodía</div>
+  <h2>Una canción para nosotros</h2>
+  <p>
+    Porque hay canciones que, al escucharlas,
+    nos hacen pensar inmediatamente en alguien.
+  </p>
+
+  <audio controls>
+    <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no admite audio.
+  </audio>
+
+  <p style="font-size:12px;">
+    Reproduce nuestra canción ♡
+  </p>
+</section>
+
+<section class="final">
+  <div class="heart">♡</div>
+  <h2>Y si me preguntan...</h2>
+
+  <p>
+    ¿Qué es lo que más agradezco de la vida?
+  </p>
+
+  <h2 style="color:#b98e89;">
+    Coincidir contigo.
+  </h2>
+
+  <p>
+    Con cariño, para mi persona favorita.
+  </p>
+
+  <button onclick="sorpresa()">
+    Una última sorpresa ♡
+  </button>
+
+  <p id="mensajeFinal" style="display:none;">
+    Te quiero de aquí a la luna,
+    a pasitos de tortuga. 🌙❤️
+  </p>
+</section>
+
+<footer>
+  Hecho con mucho amor ♡
+</footer>
+
+<script>
+function abrirCarta() {
+  document.getElementById('carta').style.display = 'block';
+  document.getElementById('cerrada').style.display = 'none';
+}
+
+function sorpresa() {
+  document.getElementById('mensajeFinal').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
