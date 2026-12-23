@@ -710,7 +710,21 @@ footer {
     <button onclick="goTo('inicio')">↻</button>
   </div>
 </section>
+<!-- VIDEO FINAL -->
+<section id="video-final" class="screen">
+    <div class="eyebrow">Un último detalle para ti ♡</div>
 
+    <h2>Y antes de terminar...</h2>
+
+    <p>Quería que también pudieras verme y escucharme. ♡</p>
+
+    <video controls playsinline preload="metadata"
+           style="width:100%; max-width:500px; border-radius:12px;">
+        <source src="./WhatsApp%20Video%202026-12-23%20at%2012.08.57%20AM.mp4" type="video/mp4">
+    </video>
+
+    <p>Con todo mi amor, para ti. ♡</p>
+</section>
 <script>
 const sections = [
   'inicio',
@@ -720,6 +734,7 @@ const sections = [
   'musica',
   'coincidir',
   'sorpresa'
+  'video-final'
 ];
 
 function goTo(id) {
